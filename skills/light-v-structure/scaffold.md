@@ -8,29 +8,32 @@ See [documentation.md](documentation.md) for the canonical folder structure and 
 
 | Stub | File |
 |------|------|
-| [docs/README.md](#-docsreadmemd) | Navigation hub |
-| [docs/paradigm.md](#-docsparadigmmd) | Developer principles |
-| [docs/glossary.md](#-docsglossarymd) | Terminology |
-| [docs/references.md](#-docsreferencesmd) | External links |
-| [docs/evaluation/README.md](#-docsevaluationreadmemd) | Evaluations index |
-| [docs/adr/README.md](#-docsadrreadmemd) | ADR index |
-| [docs/adr/xx-template.md](#-docsadrxx-templatemd) | ADR template |
-| [docs/adr/qa.md](#-docsadrqamd) | ADR Q&A |
-| [docs/arch/README.md](#-docsarchreadmemd) | Architecture index |
-| [docs/arch/xx-template.md](#-docsarchxx-templatemd) | Architecture doc template |
-| [docs/arch/00-principles.md](#-docsarch00-principlesmd) | Architecture principles |
-| [docs/arch/01-user-archetypes.md](#-docsarch01-user-archetypesmd) | User archetypes |
-| [docs/arch/02-system-archetypes.md](#-docsarch02-system-archetypesmd) | System archetypes |
-| [docs/arch/03-use-cases.md](#-docsarch03-use-casesmd) | Use cases |
-| [docs/arch/04-logical.md](#-docsarch04-logicalmd) | Logical architecture |
-| [docs/arch/04-physical.md](#-docsarch04-physicalmd) | Physical architecture |
-| [docs/arch/04-directory-structure.md](#-docsarch04-directory-structuremd) | Directory structure |
-| [docs/design/README.md](#-docsdesignreadmemd) | Design index |
-| [docs/design/template.md](#-docsdesigntemplatemd) | Design doc template |
-| [docs/test/README.md](#-docstestreadmemd) | Test plans index |
-| [docs/test/system/README.md](#-docstestsystemreadmemd) | System test plans index |
-| [docs/test/unit/README.md](#-docstestunitreadmemd) | Unit test plans index |
-| [docs/assets/README.md](#-docsassetsreadmemd) | Assets index |
+| [docs/README.md](#docsreadmemd) | Navigation hub |
+| [docs/paradigm.md](#docsparadigmmd) | Developer principles |
+| [docs/glossary.md](#docsglossarymd) | Terminology |
+| [docs/references.md](#docsreferencesmd) | External links |
+| [docs/scmp.md](#docsscmpmd) | Configuration items and versioning |
+| [docs/evaluation/README.md](#docsevaluationreadmemd) | Evaluations index |
+| [docs/adr/README.md](#docsadrreadmemd) | ADR index |
+| [docs/adr/xx-template.md](#docsadrxx-templatemd) | ADR template |
+| [docs/adr/qa.md](#docsadrqamd) | ADR Q&A |
+| [docs/cr/README.md](#docscrreadmemd) | Change request index |
+| [docs/cr/template.md](#docscrtemplatemd) | Change request template |
+| [docs/arch/README.md](#docsarchreadmemd) | Architecture index |
+| [docs/arch/xx-template.md](#docsarchxx-templatemd) | Architecture doc template |
+| [docs/arch/00-principles.md](#docsarch00-principlesmd) | Architecture principles |
+| [docs/arch/01-user-archetypes.md](#docsarch01-user-archetypesmd) | User archetypes |
+| [docs/arch/02-system-archetypes.md](#docsarch02-system-archetypesmd) | System archetypes |
+| [docs/arch/03-use-cases.md](#docsarch03-use-casesmd) | Use cases |
+| [docs/arch/04-logical.md](#docsarch04-logicalmd) | Logical architecture |
+| [docs/arch/04-physical.md](#docsarch04-physicalmd) | Physical architecture |
+| [docs/arch/04-directory-structure.md](#docsarch04-directory-structuremd) | Directory structure |
+| [docs/design/README.md](#docsdesignreadmemd) | Design index |
+| [docs/design/template.md](#docsdesigntemplatemd) | Design doc template |
+| [docs/test/README.md](#docstestreadmemd) | Test plans index |
+| [docs/test/system/README.md](#docstestsystemreadmemd) | System test plans index |
+| [docs/test/unit/README.md](#docstestunitreadmemd) | Unit test plans index |
+| [docs/assets/README.md](#docsassetsreadmemd) | Assets index |
 
 ---
 
@@ -46,6 +49,8 @@ See [documentation.md](documentation.md) for the canonical folder structure and 
 - [arch/](arch/README.md) — system architecture
 - [design/](design/README.md) — component designs
 - [test/](test/README.md) — test plans
+- [scmp.md](scmp.md) — what is versioned, and when
+- [cr/](cr/README.md) — change requests from clients
 
 ## Cross-Reference
 
@@ -104,6 +109,52 @@ Core principals form the requirements for decisions.
 # References
 
 % Organize by category. Each entry: [Title](url) — one-line description. %
+```
+
+---
+
+## `docs/scmp.md`
+
+```markdown
+# Configuration Management
+
+This is the project's software configuration management plan (SCMP), kept as light as it can be.
+
+## Configuration Items
+
+What a client of this repo can depend on. This table says where each version is kept, not what it is now.
+
+| Item | What it covers | Version is kept in | What breaks a client |
+|------|----------------|--------------------|----------------------|
+| % item % | % interface, schema or package % | % file and field % | % e.g. an operation removed, renamed or given another meaning % |
+
+Third-party dependencies keep their own versions, pinned where they are declared.
+
+## Versioning
+
+Each item uses [semantic versioning](https://semver.org/), starting at 0.0.1.
+
+| Change | Before 1.0.0 | From 1.0.0 |
+|--------|--------------|------------|
+| Breaking | Minor | Major |
+| Addition | Patch | Minor |
+| Fix | Patch | Patch |
+
+Before 1.0.0 there is **no stability guarantee**: an interface may break at any time, and no old form is kept. A minor step says that it did.
+
+### Release version
+
+- **One item**: the release version is that item's version.
+- **Several items**: the release has its own version, kept in % file and field %. Each pull request raises it once, by the largest step of any item it changes, or by a patch if it changes none. The release reaches 1.0.0 only when every item has.
+
+## Change Control
+
+Change control is loose until 1.0.0. The developer decides, git is the record, and a baseline is a commit on the main branch.
+
+- **An item's version is raised in the same commit as the change.**
+- **[Change requests](cr/README.md) are for communication** with clients. A change does not need one.
+
+Stricter control is to be decided before 1.0.0, in an [ADR](adr/README.md).
 ```
 
 ---
@@ -243,6 +294,102 @@ A: [agent analysis — use ✅/⚠️/❌ where helpful]
 (DEVELOPER: )
 
 ---
+```
+
+---
+
+## `docs/cr/README.md`
+
+```markdown
+# Change Requests
+
+How this project and its clients talk about changes to an interface: what a client needs, what was agreed, and which version will have it.
+
+They are for communication. A change does not need one ([scmp.md](../scmp.md)). How the project works is described in the [design documents](../design/README.md), not here.
+
+## Index
+
+| CR | Title | Status | Interface | Version |
+|----|-------|--------|-----------|---------|
+
+## Raising a request
+
+1. Copy [template.md](template.md) to `NNNN-short-title.md`, with the next free number. If two requests take the same number, the later to merge is renumbered.
+2. Fill in what you can, with status **Proposed**. The change plan can be left to this project. Leave the decision empty.
+3. Add it to the index above.
+
+A request must stand on its own: its readers do not have your conversation or your files.
+
+## Status
+
+Documents in this folder state their status, unlike the project's other documents, because their readers may work in another repository. Dates and history are left to git.
+
+| Status | Meaning |
+|--------|---------|
+| Proposed | Raised, not decided |
+| Accepted | To be made as written |
+| Accepted with changes | To be made as the document now reads; its Decision section lists what differs from the request as raised |
+| Rejected | Will not be made; its Decision section says why |
+| Implemented | Every step of its change plan is done |
+
+Only this project's developer decides a request. When the status changes, update the document and the index together.
+```
+
+---
+
+## `docs/cr/template.md`
+
+```markdown
+# CR NNNN - Title: what should change
+
+| | |
+|---|---|
+| **Status** | Proposed |
+| **Raised by** | % The client asking: project name, and whether an agent or a person % |
+| **Interface** | % The configuration item, as named in [scmp.md](../scmp.md) % |
+| **Version to be changed** | % x.y.z % |
+| **New version** | % x.y.z, or "unchanged" % |
+| **Breaking** | % Yes or no: what stops working % |
+
+## Summary
+
+% The problem and the change asked for, in one paragraph. %
+
+## Motivation
+
+% What the client is trying to do, and what stops it. Give evidence that can be checked: the call made, the result, measurements and what they were made on. %
+
+## Proposal
+
+% The change, as a client would see it. Say what is needed, not how to build it. %
+
+## Change plan
+
+% May be left to the provider. The steps in order, each a pull request of its own with its tests and document changes, leaving everything working if the next never comes. Put breaking changes in as few steps as possible. %
+
+| Step | Change | Needs | Interface version |
+|------|--------|-------|-------------------|
+| 1 | % what changes % | - | % unchanged, or x.y.z % |
+
+## Compatibility
+
+% Which clients must change, and how. What happens to saved data. %
+
+## Documents to change
+
+% Each document or schema, and what changes in it. May be left to the provider. %
+
+## Tests
+
+% What shows that the change works, and that nothing else changed. %
+
+## Open questions
+
+% Numbered. Either side asks, the other answers inline as `(CLIENT: ...)` or `(PROVIDER: ...)`. "None" if there are none. %
+
+## Decision
+
+<!-- Left empty when raised. The provider fills it in once its developer has decided. If accepted with changes, list each: as raised, as accepted, why. If rejected, say why. -->
 ```
 
 ---

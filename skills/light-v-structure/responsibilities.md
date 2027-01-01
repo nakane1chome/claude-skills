@@ -22,6 +22,14 @@ See also:
 - [Claude Code Skills](https://code.claude.com/docs/en/skills) - the skills format this project uses
 - [AGENTS.md](https://agents.md/) - an emerging open format for guiding coding agents
 
+## Change Requests
+
+| Activity | Client agent | Provider agent | Developer |
+|----------|--------------|----------------|-----------|
+| Raise | Drafts, with evidence | - | Client's developer approves before it is sent |
+| Review | Answers open questions | Checks claims, drafts plan and recommendation | Provider's developer decides |
+| Implement | Adapts to the new version | Makes the change, raises the version, updates status | Provider's developer reviews |
+
 ## Developer Responsibilities
 
 - Review the output of the agent
@@ -30,6 +38,8 @@ See also:
 - Repeat yourself; agents need reinforcement, so make expectations explicit
   - Don't waste context repeating verbally - write it down in `docs/`
 - Use prompts for refining and clarifying
+
+- Decide change requests made to this project, and approve those its agent raises with others
 
 **Know and control the sources of noise:**
 

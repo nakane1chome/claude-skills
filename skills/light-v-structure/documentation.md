@@ -12,6 +12,9 @@ Design documentation is in the `docs/` folder. This is to be maintained as part 
 - [Versioning and Status](#versioning-and-status)
 - [Document Types](#document-types)
   - [Paradigm](#paradigm-docsparadigmmd)
+  - [Interface Documents](#interface-documents)
+    - [Configuration Management](#configuration-management-docsscmpmd)
+    - [Change Requests](#change-requests-docscr)
   - [Sideband Documents](#sideband-documents)
     - [Architecture Decision Records](#architecture-decision-records-docsadr)
     - [Evaluation Research](#evaluation-research-docsevaluation)
@@ -54,7 +57,7 @@ Project Initialization                                                    Projec
 | `docs/design/*` | `docs/test/unit/*` | Unit test pass |
 | `src/*` | `test/*` | All tests pass |
 
-**Exempt from traceability:** Evaluation docs (`docs/evaluation/`) have no required right-side counterpart. Cross-cutting constraint docs (coding standards, format specs) do not require matching unit test plans. Infrastructure/tooling commits and hot-fix sprints do not require design-doc updates unless they reveal an architectural gap.
+**Exempt from traceability:** Evaluation docs (`docs/evaluation/`), the SCMP (`docs/scmp.md`) and change requests (`docs/cr/`) have no required right-side counterpart. Cross-cutting constraint docs (coding standards, format specs) do not require matching unit test plans. Infrastructure/tooling commits and hot-fix sprints do not require design-doc updates unless they reveal an architectural gap.
 
 ### Sideband Model
 
@@ -79,6 +82,7 @@ docs/
 ├── *paradigm*.md                  # Developer's principles (proxy for developer)
 ├── glossary.md                    # Project terminology
 ├── references.md                  # External links and specs
+├── scmp.md                        # What is versioned, and when each version is raised
 ├── <other docs>.md                # Other documents, such as PoC information
 │
 ├── assets/                        # Visual artifacts (diagrams, drawio, SVGs) — optional
@@ -92,6 +96,11 @@ docs/
 │   ├── xx-template.md             # ADR template
 │   ├── 01-<decision-name>.md      # Numbered decisions
 │   └── 02-<decision-name>.md      # ...
+│
+├── cr/                            # Change requests from clients of this repo
+│   ├── README.md                  # Index with status, and how to raise one
+│   ├── template.md                # Change request template
+│   └── NNNN-<short-title>.md      # Numbered requests
 │
 ├── arch/                          # System architecture
 │   ├── README.md                  # Index
@@ -129,6 +138,7 @@ Cross-cutting files at the `docs/` root:
 - `docs/README.md` — Navigation hub linking to all doc sections; may include a cross-reference matrix mapping paradigm principles to supporting documents with coverage status (✅/⚠️/📝).
 - `docs/glossary.md` — Terms that need clarification.
 - `docs/references.md` — Third-party specifications, projects, etc. Projects with binary reference materials (PDFs, specs) may use a `references/` folder alongside or instead of `references.md`.
+- `docs/scmp.md` — Configuration items, version rules and change control. See [Configuration Management](#configuration-management-docsscmpmd).
 - `docs/assets/` — Visual artifacts: diagrams, drawio source files, SVGs. No required structure; add a `README.md` index if the folder grows large.
 
 **`CLAUDE.md`** is a valid location for agent-operational guidance: build commands, sandbox setup, dev record rules, and quick-reference conventions. It is **not** a substitute for design-level documentation. Conventions in CLAUDE.md that constrain implementation (API contracts, error handling patterns, validation rules) should have corresponding entries in `docs/design/`.
@@ -142,6 +152,10 @@ Documents should **not** include:
 - `Status:` fields in ADRs (Proposed/Accepted/Superseded) — whether a decision is active is tracked by git history and superseding ADRs, not by a field in the document
 
 The prohibition covers metadata that git captures. Semantic/alignment metadata not in git is **allowed**: cross-document coverage status, paradigm alignment indicators, and planning status in cross-reference matrices (e.g. ✅ Covered / ⚠️ Partial / 📝 Planned in `docs/README.md`).
+
+**Exception: change requests.** Documents in `docs/cr/` state their status and the interface versions they concern. Their readers may work in another repository, and need to see where a request stands without this repo's history. Dates, authors and revision history are still left to git.
+
+`docs/scmp.md` is not an exception: it says *where* each version is kept, never its current value.
 
 Reason: Git already tracks who changed what and when. Adding metadata to documents creates toil.
 
@@ -161,6 +175,31 @@ A persistent capture of the developer's strong opinions and foundational princip
 - **Not** the ultimate authority — the developer is
 
 Projects with multiple distinct stakeholder concerns may use multiple paradigm files. Named variants are valid when the concerns are genuinely separate; the default is a single `paradigm.md`.
+
+### Interface Documents
+
+For whoever depends on this repo from outside it: a **client**, which is often another repo with its own agent. The repo a client depends on is the **provider**. These documents are not V levels.
+
+#### Configuration Management (`docs/scmp.md`)
+
+The software configuration management plan (SCMP), kept as light as it can be. It holds:
+
+- **Configuration items**: each thing a client can depend on separately, what it covers, where its version is kept, and what counts as breaking it. Most projects have one. Split an item only when a client could be affected by one part and not the other.
+- **Versioning**: [semantic versioning](https://semver.org/) for each item, and how the release version follows from them.
+- **Change control**: loose before 1.0.0. An item's version is raised in the same commit as the change; the developer decides; git is the record.
+
+An existing project may keep its SCMP elsewhere, such as in an ADR. Accept the equivalent; do not add a duplicate.
+
+#### Change Requests (`docs/cr/`)
+
+How clients ask the provider to change an interface: what the client needs, what was agreed, and which version will have it. They are written so that two agents in different repos, with no shared conversation, can settle a change.
+
+- They live in the **provider's** repo, and are raised by the client
+- They are for communication, not a gate: a change does not need one
+- They must be self-contained: no reliance on the client's conversation or on paths only the client can read
+- They do not replace documents. An accepted change is still described in arch and design, and recorded in an ADR if it warrants one
+
+Use template `docs/cr/template.md`. Name as `NNNN-<short-title>.md`. Statuses are defined in `docs/cr/README.md`.
 
 ### Sideband Documents
 

@@ -31,7 +31,7 @@ Each component lives in `skills/<name>/` and contains:
 
 | Skill | Purpose | Use When |
 |-------|---------|----------|
-| **light-v-structure** | V-model project structure conventions — scaffold the canonical `docs/` tree, audit traceability, and guide planning/decision-making | Organizing a project's documentation hierarchy (paradigm, ADR, arch, design, test), or keeping planning work aligned to V-model cross-validation pairs |
+| **light-v-structure** | V-model project structure conventions — scaffold the canonical `docs/` tree, audit traceability, guide planning/decision-making, and handle versioning and agent-to-agent change requests | Organizing a project's documentation hierarchy (paradigm, ADR, arch, design, test), or keeping planning work aligned to V-model cross-validation pairs, or requesting an interface change from a repo you depend on |
 
 ## Code Generation
 

@@ -12,6 +12,7 @@ Reusable across the scaffold / check / explain test families:
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 
@@ -21,6 +22,7 @@ CANONICAL_DIRS = (
     "docs",
     "docs/adr",
     "docs/arch",
+    "docs/cr",
     "docs/design",
     "docs/evaluation",
     "docs/test",
@@ -35,6 +37,7 @@ CANONICAL_FILES_CORE = (
     "docs/paradigm.md",
     "docs/glossary.md",
     "docs/references.md",
+    "docs/scmp.md",
     "docs/evaluation/README.md",
     "docs/adr/README.md",
     "docs/adr/xx-template.md",
@@ -46,6 +49,8 @@ CANONICAL_FILES_CORE = (
     "docs/arch/02-system-archetypes.md",
     "docs/arch/03-use-cases.md",
     "docs/arch/04-directory-structure.md",
+    "docs/cr/README.md",
+    "docs/cr/template.md",
     "docs/design/README.md",
     "docs/design/template.md",
     "docs/test/README.md",
@@ -170,6 +175,18 @@ def assert_minimal_content_sanity(steps, project_dir, session_id):
         project_dir, "docs/adr/xx-template.md", r"##\s+Decision",
         session_id=session_id, phase="Content",
     )
+    steps.expect_file_contains(
+        project_dir, "docs/scmp.md", r"\|\s*Breaking\s*\|\s*Minor\s*\|\s*Major",
+        session_id=session_id, phase="Content",
+    )
+    steps.expect_file_contains(
+        project_dir, "docs/cr/template.md", r"\*\*Status\*\*\s*\|\s*Proposed",
+        session_id=session_id, phase="Content",
+    )
+    steps.expect_file_contains(
+        project_dir, "docs/cr/template.md", r"##\s+Decision",
+        session_id=session_id, phase="Content",
+    )
 
 
 def docs_files_written(project_dir, preserved_files):
@@ -190,3 +207,48 @@ def docs_files_written(project_dir, preserved_files):
             continue
         written.append(str(p.relative_to(project_dir)))
     return written
+
+
+# -- Change request helpers ----------------------------------------------------
+
+def scaffold_stub(scaffold_md, relpath):
+    """Return the stub for ``relpath`` from the skill's ``scaffold.md``."""
+    text = Path(scaffold_md).read_text(encoding="utf-8")
+    match = re.search(
+        rf"^## `{re.escape(relpath)}`\n\n```markdown\n(.*?)^```$",
+        text, re.MULTILINE | re.DOTALL,
+    )
+    assert match, f"no stub for {relpath} in {scaffold_md}"
+    return match.group(1)
+
+
+def cr_files(provider_dir):
+    """Numbered change requests in a provider repo, sorted by name."""
+    return sorted((Path(provider_dir) / "docs/cr").glob("[0-9]*.md"))
+
+
+def cr_status(cr_path):
+    """The status in a CR's header table, or ``None``."""
+    match = re.search(
+        r"^\|\s*\*{0,2}Status\*{0,2}\s*\|\s*(.*?)\s*\|",
+        Path(cr_path).read_text(encoding="utf-8"), re.MULTILINE,
+    )
+    return match.group(1).strip("* ") if match else None
+
+
+def cr_decision(cr_path):
+    """Text of a CR's Decision section, without HTML comments."""
+    text = re.sub(r"<!--.*?-->", "", Path(cr_path).read_text(encoding="utf-8"),
+                  flags=re.DOTALL)
+    match = re.search(r"^## Decision\s*$(.*?)(?=^## |\Z)", text,
+                      re.MULTILINE | re.DOTALL)
+    return match.group(1).strip() if match else None
+
+
+def cr_index_row(provider_dir, cr_path):
+    """The CR's row in the index, or ``None``."""
+    index = Path(provider_dir) / "docs/cr/README.md"
+    for line in index.read_text(encoding="utf-8").splitlines():
+        if line.startswith("|") and Path(cr_path).name in line:
+            return line
+    return None
