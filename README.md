@@ -32,7 +32,7 @@ The following skills are less developed:
 
 | Skill | Use When |
 |-------|----------|
-| [light-v-structure](skills/light-v-structure/) | Organizing a project's documentation hierarchy around a V-model — scaffold the canonical `docs/` tree (paradigm, ADR, arch, design, test), audit traceability between cross-validation pairs, and keep planning and decision-making aligned to upstream sources of truth. Includes a minimal versioning scheme (`docs/scmp.md`) and change requests between a repo and its clients (`docs/cr/`) |
+| [light-v-structure](skills/light-v-structure/) | Organizing a project's documentation hierarchy around a V-model — scaffold the canonical `docs/` tree (paradigm, ADR, arch, design, test), audit traceability between cross-validation pairs, and keep planning and decision-making aligned to upstream sources of truth |
 
 This skill treats the V-model as a tri-axis gradient rather than a waterfall — stage boundaries are bidirectional and it does not enforce stage-gate sequencing. It pairs with [sdlc-cross-review](skills/sdlc-cross-review/): use `light-v-structure` for project-level structural audits (are the right files present, do V-model pairs exist), and `sdlc-cross-review` for document-level review (does this specific document satisfy its SDLC context).
 

@@ -129,6 +129,8 @@ docs/
 
 Note: *paradigm*.md may be a single document or many. It may have other names.
 
+Existing projects may hold any of this content under another name or location, such as an SCMP in an ADR. Accept the equivalent; do not add a duplicate.
+
 ### Supporting Files
 
 Each folder should contain a `README.md` (index of documents) and a `template.md` (common format for docs in that folder, where applicable).
@@ -188,8 +190,6 @@ The software configuration management plan (SCMP), kept as light as it can be. I
 - **Versioning**: [semantic versioning](https://semver.org/) for each item, and how the release version follows from them.
 - **Change control**: loose before 1.0.0. An item's version is raised in the same commit as the change; the developer decides; git is the record.
 
-An existing project may keep its SCMP elsewhere, such as in an ADR. Accept the equivalent; do not add a duplicate.
-
 #### Change Requests (`docs/cr/`)
 
 How clients ask the provider to change an interface: what the client needs, what was agreed, and which version will have it. They are written so that two agents in different repos, with no shared conversation, can settle a change.
@@ -243,6 +243,7 @@ Must include:
 - User archetypes (who uses the system)
 - System archetypes (what the system is)
 - Use cases (what the system does)
+- Directory structure (source and test layout)
 
 For larger projects, also include:
 - Detailed requirements

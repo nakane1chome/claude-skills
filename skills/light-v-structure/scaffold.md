@@ -316,7 +316,7 @@ They are for communication. A change does not need one ([scmp.md](../scmp.md)). 
 
 1. Copy [template.md](template.md) to `NNNN-short-title.md`, with the next free number. If two requests take the same number, the later to merge is renumbered.
 2. Fill in what you can, with status **Proposed**. The change plan can be left to this project. Leave the decision empty.
-3. Add it to the index above.
+3. Add it to the index above, with the number linked to the file: `[NNNN](NNNN-short-title.md)`.
 
 A request must stand on its own: its readers do not have your conversation or your files.
 
