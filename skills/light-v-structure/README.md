@@ -44,6 +44,15 @@ This skill provides:
 - A research and reference tracking framework
 - A traceability mechanism between requirements, architecture, design, and tests
 
+## Versions and change requests
+
+A project that others depend on needs to say what changed, and to hear what its clients need. Light-V covers both with two small additions:
+
+- **`docs/scmp.md`** lists what is versioned and where each version is kept, with semantic versioning and loose change control until 1.0.0.
+- **`docs/cr/`** holds change requests. The agent working in a client repo writes one in the provider's repo; the provider's agent checks it and recommends; the provider's developer decides. The document carries the whole exchange, since the agents share no conversation.
+
+Use `/light-v-structure cr raise`, `cr review` and `cr implement`. A change does not need a request: they are for communication, not a gate.
+
 ## What this skill does not do
 
 - Prescribe a development workflow or enforce stage-gate sequencing

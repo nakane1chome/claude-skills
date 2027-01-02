@@ -12,6 +12,10 @@ Links to third-party specifications, projects, and resources referenced in this 
 
 - [Architecture Decision Records](https://github.com/joelparkerhenderson/architecture-decision-record/) - Joel Parker Henderson's ADR guide and examples
 
+## Configuration Management
+
+- [Semantic Versioning](https://semver.org/) - Version scheme used for configuration items
+
 ## AI Agent Workflows
 
 - [Claude Code Skills](https://code.claude.com/docs/en/skills) - Claude Code skills documentation
